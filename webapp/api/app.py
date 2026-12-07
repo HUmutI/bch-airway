@@ -99,6 +99,37 @@ def read_status(d):
         raise HTTPException(404, "no such job")
 
 
+SITE = "https://humuti--airway-seg.modal.run"
+
+
+@app.get("/robots.txt", response_class=PlainTextResponse)
+def robots():
+    # Job pages and the API are per-upload; only the landing page is for search engines.
+    return f"User-agent: *\nAllow: /$\nAllow: /static/\nDisallow: /jobs/\nDisallow: /api/\nDisallow: /history\nSitemap: {SITE}/sitemap.xml\n"
+
+
+@app.get("/sitemap.xml")
+def sitemap():
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+           f'<url><loc>{SITE}/</loc></url></urlset>\n')
+    return Response(xml, media_type="application/xml")
+
+
+@app.get("/favicon.ico")
+def favicon():
+    return FileResponse(os.path.join(WEB, "favicon.svg"), media_type="image/svg+xml")
+
+
+@app.middleware("http")
+async def no_index_jobs(request: Request, call_next):
+    """Uploads must never end up in a search index."""
+    response = await call_next(request)
+    if request.url.path.startswith(("/jobs/", "/api/")):
+        response.headers["X-Robots-Tag"] = "noindex, nofollow, noarchive"
+    return response
+
+
 @app.get("/", response_class=HTMLResponse)
 def index():
     return open(os.path.join(WEB, "index.html")).read()

@@ -3,13 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Airway segmentation and branch labelling</title>
+<title>A-Fuse: airway segmentation for pediatric and adult chest CT (web app)</title>
+<meta name="description" content="A-Fuse web app: upload a chest CT and get an automated airway segmentation, branch labels, centreline, confidence map and airway measurements with pediatric percentiles. Free research tool.">
+<meta name="keywords" content="A-Fuse, AFuse, anchored fusion, airway segmentation, airway tree, chest CT, pediatric CT, bronchi, branch labelling, airway measurement, web app">
+<link rel="canonical" href="https://humuti--airway-seg.modal.run/">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A-Fuse: airway segmentation for pediatric and adult chest CT">
+<meta property="og:description" content="A-Fuse web app: upload a chest CT and get an automated airway segmentation, branch labels, centreline, confidence map and airway measurements with pediatric percentiles. Free research tool.">
+<meta property="og:url" content="https://humuti--airway-seg.modal.run/">
+<meta property="og:image" content="https://humuti--airway-seg.modal.run/static/hero_airway.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A-Fuse: airway segmentation for pediatric and adult chest CT">
+<meta name="twitter:description" content="A-Fuse web app: upload a chest CT and get an automated airway segmentation, branch labels, centreline, confidence map and airway measurements with pediatric percentiles. Free research tool.">
+<meta name="twitter:image" content="https://humuti--airway-seg.modal.run/static/hero_airway.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "A-Fuse airway segmentation", "alternateName": ["AFuse", "Anchored Fusion airway segmentation"], "url": "https://humuti--airway-seg.modal.run/", "applicationCategory": "MedicalApplication", "operatingSystem": "Any (web browser)", "description": "A-Fuse web app: upload a chest CT and get an automated airway segmentation, branch labels, centreline, confidence map and airway measurements with pediatric percentiles. Free research tool.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": [{"@type": "Person", "name": "Huseyin Umut Isik"}, {"@type": "Person", "name": "Ege Mert Balcik"}, {"@type": "Person", "name": "Duygu Atasoy"}, {"@type": "Person", "name": "Asutosh Sahu"}, {"@type": "Person", "name": "Seyda Ertekin"}, {"@type": "Person", "name": "Sila Kurugol"}], "citation": "https://arxiv.org/abs/2610.40702", "codeRepository": "https://github.com/quin-med-harvard-edu/airway-seg", "sameAs": ["https://quin-med-harvard-edu.github.io/airway-seg/", "https://arxiv.org/abs/2610.40702"]}</script>
 <link rel="stylesheet" href="/static/app.css?v=20">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>Airway segmentation and branch labelling</h1>
+    <h1>A-Fuse airway segmentation and branch labelling</h1>
     <span class="sub">Pediatric chest CT · research prototype</span>
   </header>
 
@@ -32,7 +46,7 @@
       <p class="hint"><b>Processing takes about 10 minutes per CT.</b> A GPU starts when you upload.</p>
     </div>
     <figure class="hero-img">
-      <img src="/static/hero_airway.png" alt="Airway tree coloured by confidence">
+      <img src="/static/hero_airway.png" alt="3D airway tree from a chest CT, segmented by A-Fuse and coloured by confidence">
       <figcaption><span class="ramp-mini"></span> confidence: one model … all models agree</figcaption>
     </figure>
   </section>
@@ -79,6 +93,9 @@
   <footer>Method: union of AirMorph-R, MEDPSeg-R and TfeNet; the component overlapping AirMorph-R is kept
     (anchored selection); branches are named by a graph transformer. Confidence is calibrated on the ATM'26
     validation set.</footer>
+  <footer>Paper: <a href="https://arxiv.org/abs/2610.40702">Anchored Fusion for Automated Airway Segmentation in Pediatric and Adult CT</a> (arXiv:2610.40702) ·
+    Code and weights: <a href="https://github.com/quin-med-harvard-edu/airway-seg">github.com/quin-med-harvard-edu/airway-seg</a> ·
+    <a href="https://quin-med-harvard-edu.github.io/airway-seg/">Project page</a></footer>
   <footer class="credit">Airway segmentation and branch labelling · QUIN Lab, Boston Children's Hospital · built by Hüseyin Umut Işık</footer>
 </div>
 <script src="/static/app.js?v=20"></script>
