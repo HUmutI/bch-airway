@@ -102,7 +102,8 @@ def run_job(job_id: str):
 
 
 @app.function(image=api_image, volumes={"/jobs": vol},
-              secrets=[modal.Secret.from_name("airway-auth")],
+              # No site password: the site is public. Job lists stay closed
+              # (api/app.py, ADMIN_PATHS).
               scaledown_window=300, timeout=600)
 @modal.concurrent(max_inputs=50)
 @modal.asgi_app(label="airway-seg")

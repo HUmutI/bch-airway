@@ -8,7 +8,7 @@ which is roughly 90 scans.
 
 ```
  browser ──HTTPS──▶ https://<workspace>--airway.modal.run
-                    web()  FastAPI, api/app.py, basic auth
+                    web()  FastAPI, api/app.py, public, job lists closed
                       │  Volume "airway-jobs" mounted at /jobs
                       └──▶ run_job(job_id).spawn()  A10G, the worker image
 ```
@@ -45,8 +45,11 @@ GPU function instead of waking an EC2 instance.
 3. **Secrets** (Modal dashboard → Secrets, or CLI):
    ```bash
    modal secret create ghcr REGISTRY_USERNAME=HUmutI REGISTRY_PASSWORD=<GitHub token with read:packages>
-   modal secret create airway-auth AIRWAY_BASIC_AUTH_USER=quinlab AIRWAY_BASIC_AUTH_PASSWORD='<lab password>'
    ```
+   The site has no password. Each job is reached only by
+   its random 16-character id. `/history`, `GET /api/jobs` and `/api/stats`
+   list every upload and return 404 unless `AIRWAY_ADMIN_USER` and
+   `AIRWAY_ADMIN_PASSWORD` are set on the web function; they are not set now.
 4. **Deploy:**
    ```bash
    cd webapp && ../webapp/.venv/bin/modal deploy modal_app.py
@@ -56,8 +59,9 @@ GPU function instead of waking an EC2 instance.
 
 ## Updating
 
-- Lab password: `modal secret create airway-auth AIRWAY_BASIC_AUTH_USER=quinlab AIRWAY_BASIC_AUTH_PASSWORD='<new>' --force`,
-  then `modal app stop airway -y && modal deploy modal_app.py`. A warm web
+- Site password or admin login: put `AIRWAY_BASIC_AUTH_*` or `AIRWAY_ADMIN_*` in a
+  Modal secret, attach it to `web()` in `modal_app.py`, then
+  `modal app stop airway -y && modal deploy modal_app.py`. A warm web
   container keeps the old secret until it is restarted.
 
 - HTML/JS/CSS/API change: bump `?v=N`, then `modal app stop airway -y && modal deploy modal_app.py`. A plain deploy leaves a warm web container serving the old files.
@@ -73,7 +77,7 @@ GPU function instead of waking an EC2 instance.
 
 ## Deployed 2026-09-23
 
-https://humuti--airway-seg.modal.run, workspace `humuti`, login `quinlab`. First
+https://humuti--airway-seg.modal.run, workspace `humuti`. First
 deploy: Modal's import of the 20 GB image timed out once ("could not read
 bytes for base index ... timeout"); the second `modal deploy` went through in
 seconds because the import had in fact completed. If it recurs, splitting the

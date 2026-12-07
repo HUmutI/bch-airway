@@ -37,6 +37,24 @@ if C.BASIC_AUTH_USER and C.BASIC_AUTH_PASSWORD:
         return Response("Authentication required", status_code=401,
                         headers={"WWW-Authenticate": 'Basic realm="airway", charset="UTF-8"'})
 
+ADMIN_PATHS = {"/history", "/api/jobs", "/api/stats"}
+_admin = (base64.b64encode(f"{C.ADMIN_USER}:{C.ADMIN_PASSWORD}".encode()).decode()
+          if C.ADMIN_USER and C.ADMIN_PASSWORD else None)
+
+
+@app.middleware("http")
+async def admin_only(request: Request, call_next):
+    """Listing all uploads is for the lab only. A job is reachable by its own
+    random id; nobody can enumerate the others."""
+    if request.method == "GET" and request.url.path.rstrip("/") in ADMIN_PATHS:
+        if _admin is None:
+            return Response("Not found", status_code=404)
+        header = request.headers.get("authorization", "")
+        if not (header.startswith("Basic ") and secrets.compare_digest(header[6:], _admin)):
+            return Response("Authentication required", status_code=401,
+                            headers={"WWW-Authenticate": 'Basic realm="airway-admin", charset="UTF-8"'})
+    return await call_next(request)
+
 PAGES = re.compile(r"^(/|/history|/jobs/[a-z0-9]{16})$")
 
 

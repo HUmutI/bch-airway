@@ -84,6 +84,11 @@ MODAL_VOLUME = os.environ.get("AIRWAY_MODAL_VOLUME", "airway-jobs")     # modal
 # are not; on AWS Caddy does it; on Modal there is no Caddy, so the API does.
 BASIC_AUTH_USER = os.environ.get("AIRWAY_BASIC_AUTH_USER", "")
 BASIC_AUTH_PASSWORD = os.environ.get("AIRWAY_BASIC_AUTH_PASSWORD", "")
+# The job list (/history, GET /api/jobs) and the usage counters (/api/stats)
+# show every upload, so they are only served with these credentials. Unset,
+# those routes return 404 for everyone.
+ADMIN_USER = os.environ.get("AIRWAY_ADMIN_USER", "")
+ADMIN_PASSWORD = os.environ.get("AIRWAY_ADMIN_PASSWORD", "")
 
 # The viewer keeps the CT on the GPU at 4 bytes per voxel. A display copy is
 # resampled so that it never exceeds this many voxels (60 M = 240 MB).
